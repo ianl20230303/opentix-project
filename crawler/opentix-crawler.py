@@ -15,7 +15,7 @@ db_config = {
 }
 
 def save_to_mysql(records):
-    """將資料寫入歷史表，並覆蓋更新最新票況表"""
+    """比對釋票、寫入歷史表、覆蓋最新表，並紀錄釋票異動"""
     if not records:
         return
         
@@ -23,20 +23,44 @@ def save_to_mysql(records):
     cursor = conn.cursor()
     
     sql_history = """
-        INSERT INTO opentix_tickets_history (EVENT_NAME, EVENT_TIME, REMAIN_SEATS, PRICE)
-        VALUES (%s, %s, %s, %s)
+        INSERT INTO opentix_tickets_history (SECTION_ID, EVENT_NAME, EVENT_TIME, SECTION_NAME, REMAIN_SEATS, PRICE)
+        VALUES (%s, %s, %s, %s, %s, %s)
     """
     sql_latest = """
-        INSERT INTO opentix_tickets_latest (EVENT_NAME, EVENT_TIME, REMAIN_SEATS, PRICE)
-        VALUES (%s, %s, %s, %s)
+        INSERT INTO opentix_tickets_latest (SECTION_ID, EVENT_NAME, EVENT_TIME, SECTION_NAME, REMAIN_SEATS, PRICE)
+        VALUES (%s, %s, %s, %s, %s, %s)
+    """
+    sql_release = """
+        INSERT INTO opentix_ticket_releases
+        (SECTION_ID, EVENT_NAME, EVENT_TIME, SECTION_NAME, PRICE, PREV_SEATS, CURR_SEATS, RELEASED_COUNT, RELEASE_TYPE)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
     """
     
     try:
+        # 1. 讀取舊的最新表餘票，用於比對是否釋票
+        cursor.execute("SELECT SECTION_ID, REMAIN_SEATS FROM opentix_tickets_latest")
+        old_seats_map = dict(cursor.fetchall())
+        
+        release_records = []
+        for sec_id, ev_name, ev_time, sec_name, curr_seats, price in records:
+            if sec_id in old_seats_map:
+                prev_seats = old_seats_map[sec_id]
+                if curr_seats > prev_seats:
+                    diff = curr_seats - prev_seats
+                    rel_type = '完售釋票' if prev_seats == 0 else '餘票增加'
+                    release_records.append((sec_id, ev_name, ev_time, sec_name, price, prev_seats, curr_seats, diff, rel_type))
+        
+        # 2. 寫入歷史表與更新最新表
         cursor.executemany(sql_history, records)
         cursor.execute("DELETE FROM opentix_tickets_latest")
         cursor.executemany(sql_latest, records)
+        
+        # 3. 若有偵測到釋票，寫入釋票紀錄表
+        if release_records:
+            cursor.executemany(sql_release, release_records)
+            
         conn.commit()
-        print(f"資料庫更新完成，共寫入 {len(records)} 筆資料")
+        print(f"資料庫更新完成：寫入 {len(records)} 筆票況，偵測到 {len(release_records)} 筆釋票")
     except Exception as e:
         conn.rollback()
         print(f"資料庫寫入失敗：{e}")
@@ -70,9 +94,11 @@ def fetch_program_tickets(prog):
                     
                     for sections in event.get('groupSections', {}).values():
                         for sec in sections:
+                            sec_id = str(sec.get('id', ''))
+                            sec_name = sec.get('name', '')
                             price = sec.get('price', 0)
                             remain_seats = sec.get('quantity', {}).get('remainingQuantity', 0)
-                            prog_records.append((prog_name, event_time_str, remain_seats, price))
+                            prog_records.append((sec_id, prog_name, event_time_str, sec_name, remain_seats, price))
         else:
             print(f"[{prog_name}] 請求失敗 (HTTP {res_detail.status_code})")
     except Exception as e:
