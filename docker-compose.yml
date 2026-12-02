@@ -1,0 +1,49 @@
+# OPENTIX 本機開發環境（MySQL + phpMyAdmin + Metabase BI）
+# 啟動指令：docker compose up -d
+# 停止指令：docker compose down
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: opentix-mysql
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      TZ: Asia/Taipei
+      MYSQL_DATABASE: ${DB_NAME:-opentix_db}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-1234}
+    volumes:
+      # 沿用原本的 mysql volume，確保既有三張表與資料不會遺失
+      - mysql:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password --default-time-zone=+08:00
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: opentix-phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: mysql
+    depends_on:
+      - mysql
+
+  metabase:
+    image: metabase/metabase:latest
+    container_name: opentix-metabase
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      TZ: Asia/Taipei
+      # 將 Metabase 內部的帳號與儀表板設定存在獨立檔案，避免重啟後歸零
+      MB_DB_FILE: /metabase-data/metabase.db
+    volumes:
+      - metabase_data:/metabase-data
+    depends_on:
+      - mysql
+
+volumes:
+  mysql:
+  metabase_data:
