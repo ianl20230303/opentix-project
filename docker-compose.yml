@@ -1,4 +1,5 @@
 services:
+  # === 既有資料庫與 BI 服務 ===
   mysql:
     image: mysql:8.0
     container_name: opentix-mysql
@@ -12,6 +13,8 @@ services:
     volumes:
       - mysql:/var/lib/mysql
     command: --default-authentication-plugin=mysql_native_password --default-time-zone=+08:00
+    networks:
+      - opentix-net
 
   phpmyadmin:
     image: phpmyadmin:latest
@@ -23,6 +26,8 @@ services:
       PMA_HOST: mysql
     depends_on:
       - mysql
+    networks:
+      - opentix-net
 
   metabase:
     image: metabase/metabase:latest
@@ -37,7 +42,98 @@ services:
       - metabase_data:/metabase-data
     depends_on:
       - mysql
+    networks:
+      - opentix-net
+
+  # === Airflow 元件 ===
+  airflow-postgres:
+    image: postgres:13
+    container_name: airflow-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow_password
+      POSTGRES_DB: airflow
+    volumes:
+      - airflow_postgres:/var/lib/postgresql/data
+    networks:
+      - opentix-net
+
+  airflow-init:
+    image: stock-airflow:latest
+    container_name: airflow-init
+    depends_on:
+      - airflow-postgres
+    environment:
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow_password@airflow-postgres/airflow
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__WEBSERVER__SECRET_KEY: opentix_airflow_secret_key
+    command: >
+      bash -c "airflow db init &&
+               airflow users create --username admin --firstname Admin --lastname Admin --role Admin --email admin@example.com --password admin"
+    networks:
+      - opentix-net
+
+  airflow-webserver:
+    image: stock-airflow:latest
+    container_name: airflow-webserver
+    command: airflow webserver
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+    depends_on:
+      - airflow-postgres
+      - mysql
+    environment:
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow_password@airflow-postgres/airflow
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: Asia/Taipei
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__WEBSERVER__SECRET_KEY: opentix_airflow_secret_key
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: ${DB_PASSWORD:-1234}
+      DB_NAME: ${DB_NAME:-opentix_db}
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./crawler:/opt/airflow/crawler
+      - airflow_logs:/opt/airflow/logs
+    networks:
+      - opentix-net
+
+  airflow-scheduler:
+    image: stock-airflow:latest
+    container_name: airflow-scheduler
+    command: airflow scheduler
+    restart: unless-stopped
+    depends_on:
+      - airflow-postgres
+      - mysql
+    environment:
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow_password@airflow-postgres/airflow
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: Asia/Taipei
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__WEBSERVER__SECRET_KEY: opentix_airflow_secret_key
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: ${DB_PASSWORD:-1234}
+      DB_NAME: ${DB_NAME:-opentix_db}
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./crawler:/opt/airflow/crawler
+      - airflow_logs:/opt/airflow/logs
+    networks:
+      - opentix-net
 
 volumes:
   mysql:
   metabase_data:
+  airflow_postgres:
+  airflow_logs:
+
+networks:
+  opentix-net:
+    driver: bridge
