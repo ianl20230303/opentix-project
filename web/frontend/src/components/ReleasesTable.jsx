@@ -40,7 +40,11 @@ export default function ReleasesTable({
   }, [releases])
 
   return (
-    <section aria-label="即時釋票異動清單" className="theater-card rounded-xl p-6">
+    <section
+      id="releases-section"
+      aria-label="即時釋票異動清單"
+      className="theater-card rounded-xl p-6"
+    >
       {/* 標題與篩選列 */}
       <div className="flex flex-col gap-4 border-b border-[rgba(201,168,106,0.18)] pb-5 lg:flex-row lg:items-center lg:justify-between">
         <div>
@@ -58,7 +62,7 @@ export default function ReleasesTable({
         </div>
 
         {/* 實用篩選工具：關鍵字搜尋 + 票價上限 + 只看命中追蹤 */}
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A69F93]" />
             <input
@@ -67,7 +71,7 @@ export default function ReleasesTable({
               onChange={(e) => onKeywordChange(e.target.value)}
               placeholder="搜尋節目名稱或票區..."
               aria-label="搜尋釋票節目關鍵字"
-              className="theater-input w-full rounded-lg py-2 pl-9 pr-8 text-sm sm:w-56"
+              className="theater-input w-full rounded-lg py-2 pl-9 pr-8 text-sm sm:w-52"
             />
             {keyword && (
               <button
@@ -89,9 +93,9 @@ export default function ReleasesTable({
               step="100"
               value={maxPrice}
               onChange={(e) => onMaxPriceChange(e.target.value)}
-              placeholder="票價上限（元）"
+              placeholder="票價上限 (元)"
               aria-label="票價上限篩選"
-              className="theater-input w-full rounded-lg py-2 pl-9 pr-8 text-sm tabular-nums sm:w-40"
+              className="theater-input w-full rounded-lg py-2 pl-9 pr-7 text-sm tabular-nums sm:w-48"
             />
             {maxPrice !== '' && (
               <button

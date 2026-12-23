@@ -1,5 +1,5 @@
 import React from 'react'
-import { RefreshCw, Clock, Sparkles } from 'lucide-react'
+import { RefreshCw, Clock, Sparkles, Bell, BellRing, Volume2 } from 'lucide-react'
 
 export default function Header({
   lastUpdatedAt,
@@ -8,7 +8,17 @@ export default function Header({
   countdown,
   isRefreshing,
   onManualRefresh,
+  alertsEnabled,
+  notificationMode,
+  onToggleAlerts,
+  onTestNotification,
 }) {
+  const isFallbackMode = notificationMode !== 'granted'
+  const alertTooltip = !alertsEnabled
+    ? '點擊開啟追蹤節目釋票即時通知（將解鎖音效並請求通知權限）'
+    : isFallbackMode
+      ? '目前為 HTTP 連線，已啟用站內彈窗＋音效＋分頁標題提醒'
+      : '已啟用桌面推播＋站內彈窗＋音效＋分頁標題提醒'
   return (
     <header className="mb-8">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
@@ -74,6 +84,50 @@ export default function Header({
               )}
             </span>
           </button>
+
+          {/* 釋票提醒開關 + 測試通知按鈕 */}
+          <div className="inline-flex items-center gap-1.5">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={alertsEnabled}
+              onClick={onToggleAlerts}
+              title={alertTooltip}
+              className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                alertsEnabled
+                  ? 'border-[#C9A86A]/75 bg-[#C9A86A]/18 text-[#EAD098] shadow-[0_0_16px_rgba(201,168,106,0.16)]'
+                  : 'border-[rgba(201,168,106,0.25)] bg-[#1B1815] text-[#A69F93] hover:border-[#C9A86A]/55 hover:text-[#F4EFE6]'
+              }`}
+            >
+              {alertsEnabled ? (
+                <BellRing className="h-3.5 w-3.5 text-[#E0C58E]" />
+              ) : (
+                <Bell className="h-3.5 w-3.5 text-[#A69F93]" />
+              )}
+              <span>釋票提醒</span>
+              <span
+                className={`relative inline-flex h-4 w-7 items-center rounded-full transition-colors ${
+                  alertsEnabled ? 'bg-[#C9A86A]' : 'bg-[#36312B]'
+                }`}
+              >
+                <span
+                  className={`inline-block h-3 w-3 transform rounded-full bg-[#12100E] transition-transform ${
+                    alertsEnabled ? 'translate-x-3.5' : 'translate-x-0.5'
+                  }`}
+                />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onTestNotification}
+              title="發送一則示範通知（測試站內黑金彈窗、柔和鐘聲與桌面推播）"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[rgba(201,168,106,0.28)] bg-[#1B1815] px-2.5 py-1.5 text-xs text-[#C9A86A]/90 transition hover:border-[#C9A86A]/70 hover:bg-[#C9A86A]/15 hover:text-[#EAD098]"
+            >
+              <Volume2 className="h-3.5 w-3.5" />
+              <span>測試通知</span>
+            </button>
+          </div>
 
           {/* 立即重整按鈕 */}
           <button
