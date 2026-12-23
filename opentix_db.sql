@@ -48,11 +48,11 @@ CREATE TABLE opentix_ticket_releases (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='OPENTIX 即時釋票紀錄表';
 
 
-"""
--- 1. 檢查兩張表的總資料筆數
-SELECT '最新表 (latest)' AS 表名, COUNT(*) AS 總筆數, MIN(UPDATED_AT) AS 最早時間, MAX(UPDATED_AT) AS 最新時間
-FROM opentix_tickets_latest
-UNION ALL
-SELECT '歷史表 (history)' AS 表名, COUNT(*) AS 總筆數, MIN(CREATED_AT) AS 最早時間, MAX(CREATED_AT) AS 最新時間
-FROM opentix_tickets_history;
-"""
+-- 4. 追蹤清單表
+CREATE TABLE IF NOT EXISTS opentix_watchlist (
+    ID INT AUTO_INCREMENT PRIMARY KEY,
+    KEYWORD VARCHAR(100) NOT NULL,
+    MAX_PRICE INT DEFAULT NULL,
+    IS_ACTIVE TINYINT(1) NOT NULL DEFAULT 1,
+    CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

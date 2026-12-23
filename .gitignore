@@ -1,0 +1,20 @@
+# Environment & secrets
+.env
+.env.*
+
+# Python virtual environments & caches
+.venv/
+web/backend/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Frontend dependencies & build outputs
+web/frontend/node_modules/
+web/frontend/dist/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

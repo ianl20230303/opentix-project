@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #12100e;
+    color: #f4efe6;
+    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #12100e;
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(201, 168, 106, 0.09), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 90% 10%, rgba(158, 42, 43, 0.06), transparent 65%),
+      radial-gradient(ellipse 50% 40% at 10% 95%, rgba(201, 168, 106, 0.04), transparent 65%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .theater-card {
+    background-color: #1b1815;
+    border: 1px solid rgba(201, 168, 106, 0.25);
+    box-shadow:
+      0 14px 36px -16px rgba(0, 0, 0, 0.78),
+      inset 0 1px 0 rgba(201, 168, 106, 0.1);
+  }
+
+  .theater-card-hover {
+    transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+  }
+
+  .theater-card-hover:hover {
+    border-color: rgba(201, 168, 106, 0.45);
+    box-shadow:
+      0 16px 40px -16px rgba(0, 0, 0, 0.85),
+      0 0 22px rgba(201, 168, 106, 0.08),
+      inset 0 1px 0 rgba(201, 168, 106, 0.16);
+  }
+
+  .theater-input {
+    background-color: #141210;
+    border: 1px solid rgba(201, 168, 106, 0.28);
+    color: #f4efe6;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .theater-input::placeholder {
+    color: #7c756b;
+  }
+
+  .theater-input:focus {
+    outline: none;
+    border-color: #c9a86a;
+    box-shadow: 0 0 0 2px rgba(201, 168, 106, 0.18);
+  }
+
+  .gold-hairline {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      rgba(201, 168, 106, 0) 0%,
+      rgba(201, 168, 106, 0.48) 20%,
+      rgba(201, 168, 106, 0.75) 50%,
+      rgba(201, 168, 106, 0.48) 80%,
+      rgba(201, 168, 106, 0) 100%
+    );
+  }
+}
+
+/* 細緻古典劇院風格捲軸 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141210;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 106, 0.28);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 168, 106, 0.5);
+}

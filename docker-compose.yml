@@ -128,6 +128,38 @@ services:
     networks:
       - opentix-net
 
+  # === 全端票況監控站 ===
+  web-backend:
+    build:
+      context: ./web/backend
+      dockerfile: Dockerfile
+    container_name: opentix-web-backend
+    restart: unless-stopped
+    depends_on:
+      - mysql
+    environment:
+      TZ: Asia/Taipei
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: ${DB_PASSWORD:-1234}
+      DB_NAME: ${DB_NAME:-opentix_db}
+    networks:
+      - opentix-net
+
+  web-frontend:
+    build:
+      context: ./web/frontend
+      dockerfile: Dockerfile
+    container_name: opentix-web-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - web-backend
+    networks:
+      - opentix-net
+
 volumes:
   mysql:
   metabase_data:

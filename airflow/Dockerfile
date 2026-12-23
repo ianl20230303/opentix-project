@@ -18,7 +18,6 @@ USER airflow
 COPY pyproject.toml /opt/airflow/pyproject.toml
 
 RUN pip install --no-cache-dir --upgrade pip \
-    && pip install --no-cache-dir . \
     && pip install --no-cache-dir requests pymysql python-dotenv
 
 # 複製 crawler 程式碼到容器內
