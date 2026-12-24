@@ -23,6 +23,7 @@ import ReleasesTable from './components/ReleasesTable'
 import ChartsSection from './components/ChartsSection'
 import WatchlistManager from './components/WatchlistManager'
 import NotificationToast from './components/NotificationToast'
+import TheaterCurtains from './components/TheaterCurtains'
 
 const REFRESH_INTERVAL_SECONDS = 60
 const ALERTS_STORAGE_KEY = 'opentix_release_alerts_enabled'
@@ -81,6 +82,7 @@ export default function App() {
   const [alertsEnabled, setAlertsEnabled] = useState(readStoredAlertsPreference)
   const [notificationMode, setNotificationMode] = useState(getDesktopNotificationStatus)
   const [toasts, setToasts] = useState([])
+  const [curtainReplayCount, setCurtainReplayCount] = useState(0)
 
   const filtersRef = useRef({ keyword: '', maxPrice: '', watchlistOnly: false })
   filtersRef.current = { keyword: keywordFilter, maxPrice: maxPriceFilter, watchlistOnly }
@@ -433,7 +435,9 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen px-4 py-7 sm:px-6 lg:px-10">
+    <div className="relative min-h-screen px-4 pb-10 pt-14 sm:px-6 sm:pt-16 lg:px-10 xl:px-20 2xl:px-28">
+      <TheaterCurtains replaySignal={curtainReplayCount} />
+
       <NotificationToast
         toasts={toasts}
         onDismiss={dismissToast}
@@ -443,7 +447,7 @@ export default function App() {
         }}
       />
 
-      <div className="mx-auto max-w-[1440px]">
+      <div className="relative z-10 mx-auto max-w-[1380px]">
         <Header
           lastUpdatedAt={summary?.last_updated_at}
           autoRefresh={autoRefresh}
@@ -461,29 +465,30 @@ export default function App() {
           notificationMode={notificationMode}
           onToggleAlerts={handleToggleAlerts}
           onTestNotification={handleTestNotification}
+          onReplayCurtain={() => setCurtainReplayCount((n) => n + 1)}
         />
 
         {errorMessage && (
-          <div className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-[#9E2A2B]/65 bg-[#9E2A2B]/20 px-4 py-3 text-sm text-[#F4C2C2]">
+          <div className="mb-6 flex items-center justify-between gap-3 rounded-sm border border-[#8C2332]/80 bg-[#5C1620]/35 px-4 py-3 text-sm text-[#F4C2C8]">
             <div className="flex items-center gap-2.5">
-              <AlertTriangle className="h-4 w-4 shrink-0 text-[#E57373]" />
+              <AlertTriangle className="h-4 w-4 shrink-0 text-[#E57C88]" />
               <span>{errorMessage}</span>
             </div>
             <button
               type="button"
               onClick={() => loadAllData()}
-              className="shrink-0 rounded-md border border-[#F4C2C2]/40 px-3 py-1 text-xs hover:bg-[#9E2A2B]/40"
+              className="shrink-0 rounded-sm border border-[#D2B47C]/50 px-3 py-1 text-xs text-[#F3ECE1] hover:bg-[#8C2332]/50"
             >
               重新嘗試
             </button>
           </div>
         )}
 
-        <main className="space-y-5">
-          {/* 第一排：KPI 總覽卡片 */}
+        <main className="space-y-8">
+          {/* I. 票況總覽 */}
           <KpiCards summary={summary} loading={initialLoading} />
 
-          {/* 第二排：追蹤清單互動管理（緊湊金框膠囊版） */}
+          {/* II. 追蹤清單管理 */}
           <WatchlistManager
             watchlist={watchlist}
             loading={initialLoading}
@@ -492,7 +497,7 @@ export default function App() {
             onDelete={handleDeleteWatchlist}
           />
 
-          {/* 第三排：即時釋票異動清單 */}
+          {/* III. 即時釋票異動 */}
           <ReleasesTable
             releases={releases}
             total={releasesTotal}
@@ -510,7 +515,7 @@ export default function App() {
             }}
           />
 
-          {/* 第四排：數據視覺化圖表區 */}
+          {/* IV. 票況數據分析 */}
           <ChartsSection
             topEvents={topEvents}
             priceDistribution={priceDistribution}
@@ -518,9 +523,12 @@ export default function App() {
           />
         </main>
 
-        <footer className="mt-10 pb-4 text-center text-xs text-[#6F685E]">
-          <div className="gold-hairline mx-auto mb-4 max-w-md opacity-60" />
-          <p>OPENTIX 藝文票況監控專題 · OPENTIX 票況監控站</p>
+        <footer className="mt-12 pb-4 text-center text-xs text-[#9C8B7B]">
+          <div className="gold-hairline mx-auto mb-4 max-w-md opacity-70" />
+          <p className="font-display italic tracking-[0.2em] text-[#D2B47C]/80">
+            OPENTIX Grand Theater Observatory
+          </p>
+          <p className="mt-1 tracking-wider">OPENTIX 藝文票況監控專題 · OPENTIX 票況監控站</p>
         </footer>
       </div>
     </div>
