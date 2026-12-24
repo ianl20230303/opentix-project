@@ -12,20 +12,26 @@
   body {
     min-height: 100vh;
     background-color: #140e0b;
-    /* 古典核桃木舞台：頂端暖香檳聚光燈暈 + 細緻橫向木紋 + 舞台木板接縫線 + 深暖核桃木漸層 */
+    /* 古典核桃木舞台：頂端暖金劇院聚光燈暈 + 細緻橫向木紋 + 舞台木板接縫線 + 深暖核桃木景深 */
     background-image:
       radial-gradient(
-        ellipse 68% 36% at 50% 0%,
-        rgba(218, 179, 118, 0.14) 0%,
-        rgba(218, 179, 118, 0.05) 42%,
+        ellipse 58% 38% at 50% -2%,
+        rgba(235, 198, 134, 0.16) 0%,
+        rgba(210, 170, 108, 0.075) 38%,
+        rgba(176, 132, 74, 0.02) 66%,
+        transparent 82%
+      ),
+      radial-gradient(
+        ellipse 28% 18% at 50% 0%,
+        rgba(246, 218, 162, 0.11) 0%,
         transparent 74%
       ),
       repeating-linear-gradient(
         180deg,
         transparent 0px,
         transparent 94px,
-        rgba(8, 4, 2, 0.34) 94px,
-        rgba(210, 180, 124, 0.028) 95px,
+        rgba(8, 4, 2, 0.36) 94px,
+        rgba(210, 180, 124, 0.03) 95px,
         transparent 96px
       ),
       repeating-linear-gradient(
@@ -44,7 +50,7 @@
         rgba(0, 0, 0, 0.04) 44px,
         transparent 72px
       ),
-      linear-gradient(180deg, #1f1713 0%, #19120e 48%, #140e0b 100%);
+      linear-gradient(180deg, #201713 0%, #19120e 46%, #130d0a 100%);
     background-attachment: fixed;
   }
 }
@@ -98,76 +104,167 @@
     );
   }
 
-  /* 深酒紅絲絨側幕垂直褶皺陰影 */
+  /* 舞台暖金聚光燈景深層（柔和向下擴散 + 邊緣暗角襯托立體舞台感） */
+  .stage-spotlight-layer {
+    background-image:
+      radial-gradient(
+        ellipse 48% 36% at 50% 2%,
+        rgba(236, 198, 134, 0.12) 0%,
+        rgba(210, 168, 104, 0.05) 45%,
+        transparent 76%
+      ),
+      radial-gradient(
+        ellipse 92% 84% at 50% 38%,
+        transparent 56%,
+        rgba(9, 4, 2, 0.54) 100%
+      );
+  }
+
+  /* 深酒紅至暗櫻桃紅絲絨側幕：立體圓柱褶皺明暗交錯 + 舞台側光掠影 */
   .velvet-curtain-left {
     background-image:
+      /* 上方聚光燈落差與底部沉降陰影 */
+      linear-gradient(
+        180deg,
+        rgba(12, 2, 4, 0.62) 0%,
+        rgba(182, 72, 88, 0.14) 14%,
+        rgba(210, 180, 124, 0.05) 28%,
+        rgba(14, 2, 4, 0.12) 65%,
+        rgba(10, 2, 4, 0.56) 100%
+      ),
+      /* 內緣舞台暖光側照 */
       linear-gradient(
         90deg,
-        #2a060b 0%,
-        #5c1620 18%,
-        #360a11 36%,
-        #651a25 56%,
-        #340910 76%,
-        #53131d 91%,
-        #260509 100%
+        transparent 72%,
+        rgba(232, 190, 128, 0.14) 94%,
+        rgba(210, 180, 124, 0.32) 100%
+      ),
+      /* 多層不對稱絲絨垂直折景 */
+      linear-gradient(
+        90deg,
+        #1a0306 0%,
+        #3f0b14 10%,
+        #731c2a 19%,
+        #53111c 26%,
+        #1e0307 35%,
+        #4c101a 46%,
+        #842232 55%,
+        #591420 63%,
+        #220408 73%,
+        #661825 85%,
+        #7d2030 92%,
+        #31070e 100%
       );
     box-shadow:
-      inset -2px 0 0 rgba(210, 180, 124, 0.42),
-      10px 0 28px rgba(8, 2, 4, 0.78);
+      inset -1px 0 0 rgba(210, 180, 124, 0.55),
+      inset -4px 0 10px rgba(20, 3, 6, 0.55),
+      12px 0 32px rgba(6, 1, 3, 0.82),
+      26px 0 54px rgba(8, 2, 4, 0.38);
   }
 
   .velvet-curtain-right {
     background-image:
       linear-gradient(
+        180deg,
+        rgba(12, 2, 4, 0.62) 0%,
+        rgba(182, 72, 88, 0.14) 14%,
+        rgba(210, 180, 124, 0.05) 28%,
+        rgba(14, 2, 4, 0.12) 65%,
+        rgba(10, 2, 4, 0.56) 100%
+      ),
+      linear-gradient(
         270deg,
-        #2a060b 0%,
-        #5c1620 18%,
-        #360a11 36%,
-        #651a25 56%,
-        #340910 76%,
-        #53131d 91%,
-        #260509 100%
+        transparent 72%,
+        rgba(232, 190, 128, 0.14) 94%,
+        rgba(210, 180, 124, 0.32) 100%
+      ),
+      linear-gradient(
+        270deg,
+        #1a0306 0%,
+        #3f0b14 10%,
+        #731c2a 19%,
+        #53111c 26%,
+        #1e0307 35%,
+        #4c101a 46%,
+        #842232 55%,
+        #591420 63%,
+        #220408 73%,
+        #661825 85%,
+        #7d2030 92%,
+        #31070e 100%
       );
     box-shadow:
-      inset 2px 0 0 rgba(210, 180, 124, 0.42),
-      -10px 0 28px rgba(8, 2, 4, 0.78);
+      inset 1px 0 0 rgba(210, 180, 124, 0.55),
+      inset 4px 0 10px rgba(20, 3, 6, 0.55),
+      -12px 0 32px rgba(6, 1, 3, 0.82),
+      -26px 0 54px rgba(8, 2, 4, 0.38);
   }
 
-  /* 開幕全幅紅絲絨大布幕（多層垂墜褶皺） */
+  /* 開幕全幅紅絲絨大布幕（多層立體折景 + 中央聚光微亮 + 絲絨金邊） */
   .velvet-opening-panel-left {
+    transform-origin: left center;
     background-image:
-      linear-gradient(180deg, rgba(16, 2, 5, 0.45) 0%, transparent 18%, rgba(16, 2, 5, 0.55) 100%),
+      radial-gradient(
+        ellipse 85% 58% at 100% 34%,
+        rgba(232, 188, 124, 0.16) 0%,
+        transparent 68%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(14, 2, 4, 0.55) 0%,
+        rgba(160, 48, 66, 0.08) 22%,
+        transparent 52%,
+        rgba(12, 2, 4, 0.65) 100%
+      ),
       repeating-linear-gradient(
         90deg,
-        #2d070d 0px,
-        #5c1620 28px,
-        #6e1c28 42px,
-        #340910 72px,
-        #4e111a 96px,
-        #2b060c 120px
+        #1c0307 0px,
+        #4a0f19 18px,
+        #7c1f2e 34px,
+        #58131f 48px,
+        #220409 64px,
+        #651724 84px,
+        #852434 96px,
+        #32080f 114px,
+        #1c0307 128px
       );
     box-shadow:
-      inset -3px 0 0 rgba(210, 180, 124, 0.65),
-      inset -10px 0 18px rgba(210, 180, 124, 0.14),
-      14px 0 42px rgba(0, 0, 0, 0.85);
+      inset -2px 0 0 rgba(226, 194, 134, 0.72),
+      inset -8px 0 18px rgba(210, 180, 124, 0.16),
+      18px 0 48px rgba(0, 0, 0, 0.88);
   }
 
   .velvet-opening-panel-right {
+    transform-origin: right center;
     background-image:
-      linear-gradient(180deg, rgba(16, 2, 5, 0.45) 0%, transparent 18%, rgba(16, 2, 5, 0.55) 100%),
+      radial-gradient(
+        ellipse 85% 58% at 0% 34%,
+        rgba(232, 188, 124, 0.16) 0%,
+        transparent 68%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(14, 2, 4, 0.55) 0%,
+        rgba(160, 48, 66, 0.08) 22%,
+        transparent 52%,
+        rgba(12, 2, 4, 0.65) 100%
+      ),
       repeating-linear-gradient(
         270deg,
-        #2d070d 0px,
-        #5c1620 28px,
-        #6e1c28 42px,
-        #340910 72px,
-        #4e111a 96px,
-        #2b060c 120px
+        #1c0307 0px,
+        #4a0f19 18px,
+        #7c1f2e 34px,
+        #58131f 48px,
+        #220409 64px,
+        #651724 84px,
+        #852434 96px,
+        #32080f 114px,
+        #1c0307 128px
       );
     box-shadow:
-      inset 3px 0 0 rgba(210, 180, 124, 0.65),
-      inset 10px 0 18px rgba(210, 180, 124, 0.14),
-      -14px 0 42px rgba(0, 0, 0, 0.85);
+      inset 2px 0 0 rgba(226, 194, 134, 0.72),
+      inset 8px 0 18px rgba(210, 180, 124, 0.16),
+      -18px 0 48px rgba(0, 0, 0, 0.88);
   }
 }
 
@@ -190,60 +287,80 @@
   background: rgba(210, 180, 124, 0.52);
 }
 
-/* 約 1.4 秒紅絲絨布幕緩緩向左右拉開動畫 */
+/* 帶絲絨收攏壓縮與厚重阻尼感的劇院開幕動畫（約 1.55 秒） */
 @keyframes curtainPartLeft {
   0% {
-    transform: translateX(0%);
+    transform: translateX(0%) scaleX(1);
   }
   12% {
-    transform: translateX(0%);
+    transform: translateX(-1.5%) scaleX(0.985);
+  }
+  42% {
+    transform: translateX(-34%) scaleX(0.86);
+  }
+  74% {
+    transform: translateX(-78%) scaleX(0.72);
+  }
+  92% {
+    transform: translateX(-98%) scaleX(0.65);
   }
   100% {
-    transform: translateX(-104%);
+    transform: translateX(-106%) scaleX(0.62);
   }
 }
 
 @keyframes curtainPartRight {
   0% {
-    transform: translateX(0%);
+    transform: translateX(0%) scaleX(1);
   }
   12% {
-    transform: translateX(0%);
+    transform: translateX(1.5%) scaleX(0.985);
+  }
+  42% {
+    transform: translateX(34%) scaleX(0.86);
+  }
+  74% {
+    transform: translateX(78%) scaleX(0.72);
+  }
+  92% {
+    transform: translateX(98%) scaleX(0.65);
   }
   100% {
-    transform: translateX(104%);
+    transform: translateX(106%) scaleX(0.62);
   }
 }
 
 @keyframes curtainCrestFade {
   0% {
-    opacity: 0.96;
+    opacity: 0.98;
     transform: scale(1);
   }
-  38% {
-    opacity: 0.96;
-    transform: scale(1.015);
+  32% {
+    opacity: 0.98;
+    transform: scale(1.012);
   }
-  75% {
+  72% {
     opacity: 0;
-    transform: scale(1.04);
+    transform: scale(1.045);
   }
   100% {
     opacity: 0;
-    transform: scale(1.04);
+    transform: scale(1.045);
   }
 }
 
 .animate-curtain-left {
-  animation: curtainPartLeft 1400ms cubic-bezier(0.65, 0, 0.22, 1) forwards;
+  animation: curtainPartLeft 1550ms cubic-bezier(0.28, 0.08, 0.22, 1) forwards;
+  will-change: transform;
 }
 
 .animate-curtain-right {
-  animation: curtainPartRight 1400ms cubic-bezier(0.65, 0, 0.22, 1) forwards;
+  animation: curtainPartRight 1550ms cubic-bezier(0.28, 0.08, 0.22, 1) forwards;
+  will-change: transform;
 }
 
 .animate-curtain-crest {
-  animation: curtainCrestFade 1300ms ease-out forwards;
+  animation: curtainCrestFade 1350ms ease-out forwards;
 }
 
 /* 通知邀請卡滑入／淡出動畫 */
