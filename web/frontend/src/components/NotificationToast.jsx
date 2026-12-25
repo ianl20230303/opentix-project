@@ -13,7 +13,7 @@ export default function NotificationToast({ toasts, onDismiss, onSelectToast }) 
     <aside
       aria-label="即時釋票通知"
       aria-live="polite"
-      className="pointer-events-none fixed right-4 top-16 z-50 flex w-[calc(100vw-2rem)] max-w-sm flex-col gap-3 sm:right-6 sm:top-20"
+      className="pointer-events-none fixed left-4 right-4 top-14 z-50 flex w-[calc(100vw-2rem)] flex-col gap-3 sm:left-auto sm:right-6 sm:top-20 sm:w-96"
     >
       {toasts.map((toast) => {
         const isInfo = toast.variant === 'info'

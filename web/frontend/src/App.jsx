@@ -435,7 +435,7 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-screen px-4 pb-10 pt-20 sm:px-6 sm:pt-24 lg:px-10 xl:px-24 2xl:px-36">
+    <div className="relative min-h-screen overflow-x-hidden px-4 pb-10 pt-16 sm:px-6 sm:pt-24 lg:px-10 xl:px-24 2xl:px-36">
       <TheaterCurtains replaySignal={curtainReplayCount} />
 
       <NotificationToast

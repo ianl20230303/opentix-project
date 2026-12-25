@@ -68,7 +68,7 @@ export default function WatchlistManager({
   return (
     <section aria-label="II. 追蹤清單管理">
       {/* 區塊主標題（羅馬數字 II.） */}
-      <div className="mb-4 flex items-center gap-3">
+      <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <span className="font-display text-2xl italic font-medium tracking-wider text-[#D2B47C]">
           II.
         </span>
@@ -78,11 +78,11 @@ export default function WatchlistManager({
         <span className="rounded-sm border border-[#C9A86A]/35 bg-[#D2B47C]/10 px-2.5 py-0.5 text-xs tabular-nums text-[#D2B47C]">
           啟用 {activeCount} / 共 {watchlist.length} 組
         </span>
-        <div className="h-px flex-1 bg-gradient-to-r from-[#C9A86A]/35 to-transparent" />
+        <div className="hidden h-px flex-1 bg-gradient-to-r from-[#C9A86A]/35 to-transparent sm:block" />
       </div>
 
-      <div className="stage-panel rounded-sm px-5 py-4">
-        {/* 單行橫向新增表單 */}
+      <div className="stage-panel rounded-sm px-4 py-4 sm:px-5">
+        {/* 新增表單：手機垂直滿寬堆疊，平板以上橫向單行 */}
         <form
           onSubmit={handleSubmit}
           className="flex flex-col gap-2.5 sm:flex-row sm:items-center"
@@ -95,7 +95,7 @@ export default function WatchlistManager({
             onChange={(e) => setKeyword(e.target.value)}
             placeholder="輸入節目關鍵字（如：交響樂、雲門、果陀）..."
             aria-label="節目關鍵字"
-            className="stage-input flex-1 rounded-sm px-3.5 py-2 text-sm"
+            className="stage-input w-full rounded-sm px-3.5 py-2.5 text-sm sm:flex-1 sm:py-2"
           />
           <input
             id="watchlist-max-price"
@@ -106,12 +106,12 @@ export default function WatchlistManager({
             onChange={(e) => setMaxPrice(e.target.value)}
             placeholder="預算上限 NT$（留空不限）"
             aria-label="預算上限"
-            className="stage-input w-full rounded-sm px-3.5 py-2 text-sm tabular-nums sm:w-52"
+            className="stage-input w-full rounded-sm px-3.5 py-2.5 text-sm tabular-nums sm:w-52 sm:py-2"
           />
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-sm border border-[#D2B47C] bg-[#D2B47C] px-4 py-2 text-sm font-medium tracking-wider text-[#140E0B] transition hover:bg-[#E2C896] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-sm border border-[#D2B47C] bg-[#D2B47C] px-4 py-2.5 text-sm font-medium tracking-wider text-[#140E0B] transition hover:bg-[#E2C896] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:py-2"
           >
             <Plus className="h-4 w-4" strokeWidth={1.8} />
             <span>{submitting ? '新增中...' : '新增追蹤'}</span>

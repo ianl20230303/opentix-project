@@ -42,7 +42,7 @@ export default function ReleasesTable({
   return (
     <section id="releases-section" aria-label="III. 即時釋票異動">
       {/* 區塊主標題（羅馬數字 III.） */}
-      <div className="mb-4 flex items-center gap-3">
+      <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <span className="font-display text-2xl italic font-medium tracking-wider text-[#D2B47C]">
           III.
         </span>
@@ -52,10 +52,10 @@ export default function ReleasesTable({
         <span className="rounded-sm border border-[#C9A86A]/35 bg-[#D2B47C]/10 px-2.5 py-0.5 text-xs tabular-nums text-[#D2B47C]">
           顯示最新 {releases.length} 筆{total > releases.length ? ` / 共 ${total} 筆` : ''}
         </span>
-        <div className="h-px flex-1 bg-gradient-to-r from-[#C9A86A]/35 to-transparent" />
+        <div className="hidden h-px flex-1 bg-gradient-to-r from-[#C9A86A]/35 to-transparent sm:block" />
       </div>
 
-      <div className="stage-panel rounded-sm p-6">
+      <div className="stage-panel min-w-0 rounded-sm p-4 sm:p-6">
         {/* 副標題與篩選列 */}
         <div className="flex flex-col gap-4 border-b border-[#C9A86A]/20 pb-5 lg:flex-row lg:items-center lg:justify-between">
           <p className="text-xs font-light tracking-wide text-[#B9AA9A]">
@@ -122,7 +122,7 @@ export default function ReleasesTable({
               role="switch"
               aria-checked={watchlistOnly}
               onClick={onToggleWatchlistOnly}
-              className={`inline-flex items-center justify-center gap-2 rounded-sm border px-3 py-2 text-xs font-medium transition ${
+              className={`inline-flex w-full items-center justify-center gap-2 rounded-sm border px-3 py-2 text-xs font-medium transition sm:w-auto ${
                 watchlistOnly
                   ? 'border-[#D2B47C]/75 bg-[#8C2332]/30 text-[#F3ECE1]'
                   : 'border-[#C9A86A]/28 bg-[#140E0B]/80 text-[#B9AA9A] hover:border-[#D2B47C]/55 hover:text-[#F3ECE1]'
@@ -184,8 +184,12 @@ export default function ReleasesTable({
               )}
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[820px] border-collapse text-left text-sm">
+            <>
+              <p className="mb-2 text-[11px] font-light text-[#B9AA9A]/80 sm:hidden">
+                左右滑動表格以檢視完整釋票明細 →
+              </p>
+              <div className="overflow-x-auto w-full">
+                <table className="w-full min-w-[820px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-[#C9A86A]/25 text-xs font-medium tracking-[0.12em] text-[#B9AA9A]">
                     <th className="border-l-[3px] border-l-transparent py-3 pl-3 pr-4">偵測時間</th>
@@ -288,7 +292,8 @@ export default function ReleasesTable({
                   })}
                 </tbody>
               </table>
-            </div>
+              </div>
+            </>
           )}
         </div>
       </div>

@@ -30,31 +30,31 @@ export default function Header({
       : '已啟用桌面推播＋站內彈窗＋音效＋分頁標題提醒'
 
   return (
-    <header className="mb-10">
-      <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
+    <header className="mb-8 sm:mb-10">
+      <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-5 xl:flex-nowrap">
         {/* 左側：劇院節目冊風格主標題 */}
-        <div className="shrink-0 space-y-2">
-          <div className="flex items-center gap-2.5 text-xs tracking-[0.26em] text-[#D2B47C]/90 uppercase">
-            <Sparkles className="h-3.5 w-3.5 text-[#D2B47C]" strokeWidth={1.35} />
-            <span className="font-display italic tracking-[0.22em]">
+        <div className="min-w-0 space-y-1.5 sm:space-y-2 xl:shrink-0">
+          <div className="flex items-center gap-2 text-[11px] tracking-[0.16em] text-[#D2B47C]/90 uppercase sm:gap-2.5 sm:text-xs sm:tracking-[0.26em]">
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#D2B47C]" strokeWidth={1.35} />
+            <span className="font-display italic tracking-[0.14em] sm:tracking-[0.22em]">
               Grand Theater Ticketing Observatory
             </span>
           </div>
 
-          <h1 className="whitespace-nowrap font-serif text-3xl font-medium tracking-[0.12em] text-[#F3ECE1] sm:text-4xl">
-            <span className="font-display font-semibold tracking-[0.1em] text-[#D2B47C]">
+          <h1 className="font-serif text-2xl font-medium tracking-[0.06em] text-[#F3ECE1] sm:whitespace-nowrap sm:text-4xl sm:tracking-[0.12em]">
+            <span className="font-display font-semibold tracking-[0.08em] text-[#D2B47C] sm:tracking-[0.1em]">
               OPENTIX
             </span>{' '}
             票況監控站
           </h1>
 
-          <p className="text-sm font-light tracking-wide text-[#B9AA9A]">
+          <p className="text-xs font-light leading-relaxed tracking-wide text-[#B9AA9A] sm:text-sm">
             即時追蹤全台演藝節目票區動態、釋票異動與個人化席次提醒
           </p>
         </div>
 
         {/* 右側：劇院風格細框控制列 */}
-        <div className="flex flex-wrap items-center gap-2 xl:max-w-[660px] xl:justify-end">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto xl:max-w-[660px] xl:justify-end">
           {/* 系統監控中呼吸綠點 */}
           <div className="inline-flex items-center gap-2 rounded-sm border border-[#4AA87C]/40 bg-[#4AA87C]/10 px-3 py-1.5 text-xs tracking-wider text-[#84D8B0]">
             <span className="relative flex h-2 w-2">
@@ -101,7 +101,7 @@ export default function Header({
           </button>
 
           {/* 釋票提醒開關 + 測試通知按鈕 */}
-          <div className="inline-flex items-center gap-1.5">
+          <div className="inline-flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               role="switch"
@@ -172,7 +172,7 @@ export default function Header({
       </div>
 
       {/* 古典金色細分隔線與菱形飾紋 */}
-      <div className="relative mt-7 flex items-center">
+      <div className="relative mt-6 flex items-center sm:mt-7">
         <div className="gold-hairline w-full" />
         <div className="absolute left-1/2 -translate-x-1/2 bg-[#1A120F] px-3">
           <div className="h-2 w-2 rotate-45 border border-[#D2B47C]/80 bg-[#5C1620]" />

@@ -50,47 +50,49 @@ export default function KpiCards({ summary, loading }) {
         <div className="h-px flex-1 bg-gradient-to-r from-[#C9A86A]/35 to-transparent" />
       </div>
 
-      {/* 4 欄並排古典劇院票卡 */}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      {/* 4 欄並排古典劇院票卡（手機版 2 欄並排） */}
+      <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
         {KPI_DEFINITIONS.map((item) => {
           const Icon = item.icon
           const value = summary?.[item.key] ?? 0
           return (
             <div
               key={item.key}
-              className="stage-panel stage-panel-hover relative rounded-sm px-6 py-5"
+              className="stage-panel stage-panel-hover relative min-w-0 rounded-sm px-3.5 py-4 sm:px-6 sm:py-5"
             >
               {/* 頂部細緻香檳金細邊 */}
               <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D2B47C]/65 to-transparent" />
 
               {/* 左上阿拉伯編號 01~04 + 右上極細線條圖示（無厚重方框） */}
               <div className="flex items-center justify-between">
-                <span className="font-display text-sm font-medium tracking-[0.22em] text-[#D2B47C]/85">
+                <span className="font-display text-xs font-medium tracking-[0.2em] text-[#D2B47C]/85 sm:text-sm sm:tracking-[0.22em]">
                   {item.index}
                 </span>
-                <Icon className="h-4 w-4 text-[#D2B47C]/75" strokeWidth={1.25} />
+                <Icon className="h-3.5 w-3.5 text-[#D2B47C]/75 sm:h-4 sm:w-4" strokeWidth={1.25} />
               </div>
 
               {/* 指標名稱 */}
-              <p className="mt-3 text-xs tracking-[0.14em] text-[#B9AA9A]">{item.label}</p>
+              <p className="mt-2.5 text-[11px] tracking-[0.08em] text-[#B9AA9A] sm:mt-3 sm:text-xs sm:tracking-[0.14em]">
+                {item.label}
+              </p>
 
               {/* 宮廷花體大數字（保留充裕左右留白避免花體尾筆裁切）+ 細明體單位字 */}
-              <div className="mt-2 flex items-end gap-1.5 overflow-visible">
+              <div className="mt-1.5 flex items-end gap-1 overflow-visible sm:mt-2 sm:gap-1.5">
                 {loading && !summary ? (
-                  <div className="my-2 h-12 w-28 animate-pulse rounded-sm bg-[#32241D]" />
+                  <div className="my-2 h-9 w-20 animate-pulse rounded-sm bg-[#32241D] sm:h-12 sm:w-28" />
                 ) : (
                   <>
-                    <span className="font-script inline-block px-2 pr-3 -ml-1 text-5xl leading-tight text-[#D2B47C] sm:text-6xl">
+                    <span className="font-script inline-block -ml-1 px-1.5 pr-2.5 text-[2.25rem] leading-tight text-[#D2B47C] sm:px-2 sm:pr-3 sm:text-6xl">
                       {Number(value).toLocaleString('zh-TW')}
                     </span>
-                    <span className="pb-2 font-serif text-sm font-light tracking-widest text-[#B9AA9A]">
+                    <span className="shrink-0 pb-1.5 font-serif text-xs font-light tracking-wider text-[#B9AA9A] sm:pb-2 sm:text-sm sm:tracking-widest">
                       {item.unit}
                     </span>
                   </>
                 )}
               </div>
 
-              <p className="mt-2 border-t border-[#C9A86A]/20 pt-2.5 text-xs font-light text-[#B9AA9A]/80">
+              <p className="mt-2 border-t border-[#C9A86A]/20 pt-2 text-[11px] font-light leading-relaxed text-[#B9AA9A]/80 sm:pt-2.5 sm:text-xs">
                 {item.sublabel}
               </p>
             </div>

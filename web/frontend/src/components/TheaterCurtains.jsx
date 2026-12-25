@@ -256,7 +256,7 @@ export default function TheaterCurtains({ replaySignal = 0 }) {
       {/* 頂部固定：三大段豪華弧形垂墜深酒紅→暗櫻桃紅絲絨帷幕 + 同心折景 + 金色滾邊與流蘇 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-30 h-16 sm:h-20 xl:h-24"
+        className="pointer-events-none fixed inset-x-0 top-0 z-30 h-12 overflow-x-clip sm:h-20 xl:h-24"
       >
         <svg
           viewBox="0 0 1440 120"
@@ -399,12 +399,12 @@ export default function TheaterCurtains({ replaySignal = 0 }) {
         >
           <div className="velvet-opening-panel-left animate-curtain-left absolute bottom-0 left-0 top-0 w-1/2" />
           <div className="velvet-opening-panel-right animate-curtain-right absolute bottom-0 right-0 top-0 w-1/2" />
-          <div className="animate-curtain-crest absolute inset-0 flex items-center justify-center">
-            <div className="border border-[#D2B47C]/60 bg-[#26060C]/92 px-8 py-4 text-center shadow-[0_20px_50px_rgba(0,0,0,0.85)]">
-              <p className="font-display text-xs italic tracking-[0.32em] text-[#D2B47C]/90 uppercase">
+          <div className="animate-curtain-crest absolute inset-0 flex items-center justify-center px-4">
+            <div className="max-w-full border border-[#D2B47C]/60 bg-[#26060C]/92 px-5 py-3.5 text-center shadow-[0_20px_50px_rgba(0,0,0,0.85)] sm:px-8 sm:py-4">
+              <p className="font-display text-[11px] italic tracking-[0.22em] text-[#D2B47C]/90 uppercase sm:text-xs sm:tracking-[0.32em]">
                 Grand Stage Opening
               </p>
-              <p className="mt-1 font-serif text-xl tracking-[0.24em] text-[#F3ECE1]">
+              <p className="mt-1 font-serif text-lg tracking-[0.16em] text-[#F3ECE1] sm:text-xl sm:tracking-[0.24em]">
                 OPENTIX 票況監控站
               </p>
             </div>
