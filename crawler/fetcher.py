@@ -1,5 +1,5 @@
 import time
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import requests
 
@@ -69,7 +69,7 @@ def fetch_program_tickets(prog, session=None):
                 for event in venue.get("events", []):
                     start_ts = event.get("startDateTime")
                     event_time_str = (
-                        datetime.fromtimestamp(start_ts).strftime("%Y-%m-%d %H:%M:%S")
+                        datetime.fromtimestamp(start_ts, tz=timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M:%S")
                         if start_ts
                         else "未定"
                     )
